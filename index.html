@@ -435,6 +435,7 @@
           }
         ],
         reportLabel: 'Full Project Report (PDF)',
+        reportTag: 'Full Report',
         reportUrl: 'assets/projects/squirrel-project-report.pdf'
       },
       {
@@ -460,6 +461,7 @@
           }
         ],
         reportLabel: 'Full Project Report (PDF)',
+        reportTag: 'Full Report',
         reportUrl: 'assets/projects/predation-project-report.pdf'
       },
       {
@@ -498,7 +500,10 @@
             caption: '78-day body length (mm) growth curve from hatching through larval instars, contraction, pupation, and emergence.',
             src: 'assets/projects/manduca-growth-trend.jpg'
           }
-        ]
+        ],
+        reportLabel: 'Manduca sexta Daily Log (PDF)',
+        reportTag: 'Daily Log PDF',
+        reportUrl: 'assets/projects/manduca-sexta-daily-log.pdf'
       }
     ];
 
@@ -658,7 +663,7 @@
     function renderProjects(projectsGrid) {
       projectsGrid.innerHTML = PROJECTS.map((project, pIdx) => {
         const figLabel = project.figures.length === 1 ? 'Figure' : 'Maps &amp; Figures';
-        const reportSuffix = project.reportUrl ? ' &middot; Full Report' : '';
+        const reportSuffix = project.reportUrl ? ` &middot; ${project.reportTag || 'Full Report'}` : '';
         return `
         <article class="bg-card border border-evergreen rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-md shadow-black/15 hover-border-moss transition-all">
           <div>
