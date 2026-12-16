@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soumya Khan — Wildlife Ecology, Conservation &amp; Photography</title>
+  <meta name="description" content="Wildlife ecology student at UW–Madison, conservationist, and wildlife photographer." />
+
+  <!-- Google Fonts: Inter & Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ===================================================================== */
+    /* DEEP PINE & EVERGREEN DARK-GREEN NATURE PALETTE                       */
+    /* ===================================================================== */
+    :root {
+      --bg-pine: #16261e;        /* Main page canvas: rich deep pine green */
+      --bg-surface: #1d3127;     /* Alternating section background */
+      --bg-card: #233a2f;        /* Elevated cards & panels */
+      --bg-elevated: #2b4639;    /* Hover states & interactive chips */
+      --border-evergreen: #314f40;
+      --text-primary: #f1f4ee;   /* Warm natural off-white */
+      --text-secondary: #cdd8cf; /* Soft sage-mist body text */
+      --text-muted: #93a89a;     /* Captions & subtle labels */
+      --accent-moss: #8fc79a;    /* Fresh fern/moss green accent */
+      --accent-ochre: #d8b574;   /* Warm natural field-ochre accent */
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-pine);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Utility classes mapped to custom theme tokens */
+    .bg-pine { background-color: var(--bg-pine); }
+    .bg-surface { background-color: var(--bg-surface); }
+    .bg-card { background-color: var(--bg-card); }
+    .bg-elevated { background-color: var(--bg-elevated); }
+    .border-evergreen { border-color: var(--border-evergreen); }
+    .text-primary { color: var(--text-primary); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+    .text-moss { color: var(--accent-moss); }
+    .text-ochre { color: var(--accent-ochre); }
+
+    .hover-border-moss:hover {
+      border-color: rgba(143, 199, 154, 0.55);
+    }
+
+    /* Subtle botanical radial glow for the About hero */
+    .hero-glow {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(143, 199, 154, 0.12), transparent 50%),
+        radial-gradient(circle at 82% 75%, rgba(216, 181, 116, 0.08), transparent 45%),
+        var(--bg-pine);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #122019;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #314f40;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #446b57;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#8fc79a]/25 selection:text-[#f1f4ee]">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP NAVIGATION BAR                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#16261e]/90 backdrop-blur-md border-b border-evergreen">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Name -->
+        <a href="#about" class="font-serif-editorial text-2xl sm:text-3xl font-semibold tracking-wide text-primary hover:text-moss transition-colors">
+          Soumya Khan
+        </a>
+
+        <!-- Desktop Navigation (slightly larger & bolder, staying lighter than brand title) -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Main navigation">
+          <a href="#about" class="text-[0.98rem] font-semibold tracking-wide text-secondary hover:text-moss transition-colors">About</a>
+          <a href="#projects" class="text-[0.98rem] font-semibold tracking-wide text-secondary hover:text-moss transition-colors">Projects</a>
+          <a href="#photography" class="text-[0.98rem] font-semibold tracking-wide text-secondary hover:text-moss transition-colors">Photography</a>
+          <a href="#conservation" class="text-[0.98rem] font-semibold tracking-wide text-secondary hover:text-moss transition-colors">Conservation</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden p-2.5 rounded-xl bg-card border border-evergreen text-primary hover:text-moss transition-colors"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-evergreen bg-surface px-4 py-4 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-secondary hover:bg-card hover:text-moss transition-colors">About</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-secondary hover:bg-card hover:text-moss transition-colors">Projects</a>
+      <a href="#photography" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-secondary hover:bg-card hover:text-moss transition-colors">Photography</a>
+      <a href="#conservation" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-secondary hover:bg-card hover:text-moss transition-colors">Conservation</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. ABOUT SECTION (#about)                                             -->
+    <!-- ===================================================================== -->
+    <section id="about" class="hero-glow py-20 sm:py-28 border-b border-evergreen">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left: Name & Short Human Bio -->
+          <div class="lg:col-span-7">
+            <p class="text-xs uppercase tracking-[0.2em] text-moss font-semibold mb-4">
+              Wildlife Ecology &middot; Conservation &middot; Photography
+            </p>
+            <h1 class="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-primary leading-tight mb-6">
+              Soumya Khan
+            </h1>
+            <p class="text-base sm:text-lg text-secondary leading-relaxed max-w-2xl">
+              I am an undergraduate student at the University of Wisconsin–Madison studying Wildlife Ecology. I am deeply interested in how wild animals move through and use changing landscapes, as well as hands-on conservation work that protects local species and their habitats. Outside of my coursework and field research, I spend as much time as I can outdoors with my camera, observing bird behavior and photographing wildlife in its natural setting.
+            </p>
+          </div>
+
+          <!-- Right: Field Portrait / Featured Nature Frame -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden bg-card border border-evergreen shadow-xl shadow-black/25 aspect-[4/3]">
+              <img
+                id="about-feature-img"
+                src="assets/photos/featured-wildlife.jpg"
+                alt="Wildlife field observation and photography"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#16261e]/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-secondary">
+                <span>Madison, Wisconsin</span>
+                <span class="text-moss font-medium">Field Notes &amp; Portfolio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. PROJECT WORK SECTION (#projects)                                   -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="py-20 sm:py-24 bg-surface border-b border-evergreen">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-primary">Project </h2>
+        </div>
+
+        <!-- Clean 2-Column Project Cards (Click "View Details" for overview, maps & figures) -->
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. WILDLIFE PHOTOGRAPHY SECTION (#photography)                        -->
+    <!-- ===================================================================== -->
+    <section id="photography" class="py-20 sm:py-24 bg-pine border-b border-evergreen">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-primary">Wildlife Photography</h2>
+            <p class="text-sm sm:text-base text-muted mt-2">
+              Click any photograph to view full screen.
+            </p>
+          </div>
+        </div>
+
+        <!-- Uninterrupted Responsive Photo Grid (No Category Filter Buttons) -->
+        <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. CONSERVATION SECTION (#conservation)                               -->
+    <!-- ===================================================================== -->
+    <section id="conservation" class="py-20 sm:py-24 bg-surface border-b border-evergreen">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-primary">Conservation</h2>
+          <p class="text-sm sm:text-base text-secondary mt-3 max-w-2xl leading-relaxed">
+            Hands-on wildlife rescue, safe relocation, and community-based conservation efforts to reduce human–wildlife conflict and protect native reptiles and local ecosystems.
+          </p>
+        </div>
+
+        <!-- Impact Stats Strip (Separate Boxes for Turtles & Monitor Lizards) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <div class="bg-card border border-evergreen rounded-2xl p-5 sm:p-6">
+            <p class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-moss">30+</p>
+            <p class="text-xs sm:text-sm text-secondary mt-1.5 font-medium">Snakes Rescued &amp; Relocated</p>
+          </div>
+          <div class="bg-card border border-evergreen rounded-2xl p-5 sm:p-6">
+            <p class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-moss">5</p>
+            <p class="text-xs sm:text-sm text-secondary mt-1.5 font-medium">Turtles Rescued</p>
+          </div>
+          <div class="bg-card border border-evergreen rounded-2xl p-5 sm:p-6">
+            <p class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-moss">7</p>
+            <p class="text-xs sm:text-sm text-secondary mt-1.5 font-medium">Monitor Lizards Rescued</p>
+          </div>
+          <div class="bg-card border border-evergreen rounded-2xl p-5 sm:p-6">
+            <p class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-ochre">Community</p>
+            <p class="text-xs sm:text-sm text-secondary mt-1.5 font-medium">Anti-Trafficking &amp; Outreach</p>
+          </div>
+        </div>
+
+        <!-- Two Conservation Focus Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          <article class="bg-card border border-evergreen rounded-2xl p-6 sm:p-7">
+            <p class="text-xs uppercase tracking-[0.14em] text-ochre font-semibold mb-2">Field Response</p>
+            <h3 class="font-serif-editorial text-2xl font-semibold text-primary mb-3">
+              Reptile Rescue &amp; Safe Relocation
+            </h3>
+            <p class="text-sm sm:text-base text-secondary leading-relaxed">
+              Responded to residential and community wildlife calls to safely capture, assess, and relocate venomous and non-venomous snakes, freshwater turtles, and monitor lizards into suitable natural habitats—preventing retaliatory killings while keeping residents safe.
+            </p>
+          </article>
+
+          <article class="bg-card border border-evergreen rounded-2xl p-6 sm:p-7">
+            <p class="text-xs uppercase tracking-[0.14em] text-ochre font-semibold mb-2">Education &amp; Protection</p>
+            <h3 class="font-serif-editorial text-2xl font-semibold text-primary mb-3">
+              Anti-Trafficking &amp; Community Awareness
+            </h3>
+            <p class="text-sm sm:text-base text-secondary leading-relaxed">
+              Collaborated with local conservation networks to monitor illegal wildlife trade, support wildlife protection initiatives, and engage neighbors on coexistence, ecological roles of native species, and habitat stewardship.
+            </p>
+          </article>
+        </div>
+
+        <!-- Snake Rescue Field Photos Strip -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5">
+            <h3 class="font-serif-editorial text-2xl font-semibold text-primary">Snake Rescue Field Photos</h3>
+            <span class="text-xs text-muted">Click any photo to enlarge</span>
+          </div>
+          <div id="rescue-photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. INSTAGRAM & VIEW CV BAND (BOTTOM OF PAGE)                          -->
+    <!-- ===================================================================== -->
+    <section id="connect" class="py-16 sm:py-20 bg-pine">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-xs uppercase tracking-[0.2em] text-moss font-semibold mb-3">Follow &amp; Connect</p>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-primary mb-4">
+          More From the Field
+        </h2>
+        <p class="text-sm sm:text-base text-secondary max-w-xl mx-auto mb-8 leading-relaxed">
+          Follow my latest wildlife sightings and bird photography on Instagram, or view my full CV below.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <!-- Instagram Link (Replace YOUR_INSTAGRAM_HANDLE with your actual handle) -->
+          <a
+            href="https://instagram.com/YOUR_INSTAGRAM_HANDLE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-card border border-evergreen text-primary font-semibold hover:text-moss hover-border-moss transition-all shadow-md shadow-black/15"
+          >
+            <svg class="w-5 h-5 text-moss" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.65 1.55a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z" />
+            </svg>
+            <span>@your_instagram_handle</span>
+          </a>
+
+          <!-- View CV Button (Placed at the very bottom as requested) -->
+          <a
+            href="assets/Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#8fc79a] text-[#122019] font-semibold hover:bg-[#a4d5ae] transition-all shadow-md shadow-black/20"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>View CV</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="py-8 bg-[#122019] border-t border-evergreen text-center text-xs text-muted">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>&copy; <span id="footer-year">2026</span> Soumya Khan. Built for GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PROJECT DETAILS MODAL (Plain-Language Overview + Maps & Figures)      -->
+  <!-- ===================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#0d1712]/90 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="relative w-full max-w-4xl max-h-[88vh] overflow-y-auto rounded-3xl bg-surface border border-evergreen shadow-2xl p-6 sm:p-8 lg:p-10">
+      <!-- Close Button -->
+      <button id="project-modal-close" type="button" class="sticky top-0 float-right p-2.5 rounded-full bg-card border border-evergreen text-primary hover:bg-elevated hover:text-moss transition-all z-10" aria-label="Close project details">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Header -->
+      <p id="project-modal-meta" class="text-xs uppercase tracking-[0.14em] text-ochre font-semibold mb-2 pr-12"></p>
+      <h3 id="project-modal-title" class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-primary leading-snug mb-4 pr-12"></h3>
+      <div id="project-modal-tools" class="flex flex-wrap gap-2 mb-7"></div>
+
+      <!-- Plain-Language Project Explanation -->
+      <div class="bg-card border border-evergreen rounded-2xl p-5 sm:p-6 mb-8">
+        <h4 class="text-xs uppercase tracking-[0.16em] text-moss font-semibold mb-3">About This Project</h4>
+        <div id="project-modal-explanation" class="space-y-3 text-sm sm:text-base text-secondary leading-relaxed"></div>
+      </div>
+
+      <!-- Corresponding Maps & Figures -->
+      <div>
+        <div class="flex items-baseline justify-between gap-4 mb-4">
+          <h4 class="text-xs uppercase tracking-[0.16em] text-muted font-semibold">Maps &amp; Figures</h4>
+          <span class="text-xs text-muted">Click any figure to enlarge</span>
+        </div>
+        <div id="project-modal-figures" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- UNIVERSAL LIGHTBOX MODAL (Project Maps, Wildlife & Rescue Photos)     -->
+  <!-- ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center p-4 sm:p-6 bg-[#0d1712]/95 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Enlarged image viewer">
+    <!-- Close Button -->
+    <button id="lightbox-close" type="button" class="absolute top-4 right-4 sm:top-6 sm:right-6 p-3 rounded-full bg-card border border-evergreen text-primary hover:bg-elevated hover:text-moss transition-all" aria-label="Close image viewer">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Prev / Next Buttons -->
+    <button id="lightbox-prev" type="button" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-card/90 border border-evergreen text-primary hover:bg-elevated hover:text-moss transition-all" aria-label="Previous image">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <button id="lightbox-next" type="button" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-card/90 border border-evergreen text-primary hover:bg-elevated hover:text-moss transition-all" aria-label="Next image">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <!-- Image & Caption Container -->
+    <div class="max-w-5xl w-full flex flex-col items-center px-8 sm:px-14">
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[72vh] w-auto max-w-full rounded-2xl border border-evergreen shadow-2xl object-contain bg-pine"
+      />
+      <div class="mt-5 text-center max-w-2xl">
+        <p id="lightbox-subtitle" class="text-xs uppercase tracking-[0.14em] text-ochre font-semibold mb-1"></p>
+        <h4 id="lightbox-title" class="font-serif-editorial text-xl sm:text-2xl font-semibold text-primary"></h4>
+        <p id="lightbox-note" class="text-sm text-secondary mt-1.5 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PORTFOLIO DATA & INTERACTIVE SCRIPTS                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // Safely builds a forest-themed placeholder image URL (encodes apostrophes too)
+    function makePlaceholder(label, size = '900x600') {
+      const encoded = encodeURIComponent(label).replace(/'/g, '%27');
+      return `https://placehold.co/${size}/1d3127/8fc79a?text=${encoded}`;
+    }
+
+    // Attaches safe fallback listeners to all images with data-fallback
+    function attachImageFallbacks(container) {
+      if (!container) return;
+      container.querySelectorAll('img[data-fallback]').forEach(img => {
+        img.addEventListener('error', function onImgError() {
+          if (this.dataset.fallbackApplied) return;
+          this.dataset.fallbackApplied = 'true';
+          this.src = this.dataset.fallback;
+        });
+      });
+    }
+
+    // =====================================================================
+    // 1. CV PROJECT DATA (Edit plainExplanation & figure src paths here)
+    // =====================================================================
+    const PROJECTS = [
+      {
+        id: 'eastern-gray-squirrel',
+        title: 'Eastern Gray Squirrel Home Range & Habitat Selection',
+        meta: 'F&W ECOL 561 · UW–Madison · Fall 2026',
+        tools: ['ArcGIS Pro', 'Minimum Convex Polygon', '50% & 90% Kernel Density Estimate', "Manly's Alpha"],
+        summary: 'Conducted spatial analysis of Eastern Gray Squirrel space use in ArcGIS Pro by delineating Minimum Convex Polygons alongside 50% core and 90% overall Kernel Density Estimate contours. Evaluated habitat preferences across local land-cover classes using Manly’s alpha habitat selection indices.',
+        plainExplanation: [
+          'This project looked at how Eastern Gray Squirrels use the landscape around them—specifically, how much space they regularly travel through and which types of habitat they prefer to spend their time in.',
+          'Using location data in ArcGIS Pro, I mapped each squirrel’s overall boundary (Minimum Convex Polygon) and identified both their core high-use zones and broader home range using 50% and 90% Kernel Density Estimates. From there, I compared where squirrels were actually found against what habitats were available using Manly’s alpha to see which cover types they actively selected or avoided.',
+          'You can update this final paragraph with your specific findings—such as which woodlot or canopy types showed the strongest preference and what that suggests for urban or campus wildlife habitat management.'
+        ],
+        figures: [
+          {
+            title: '50% & 90% Kernel Density Estimate Map',
+            caption: 'Core (50%) and overall (90%) Kernel Density Estimate home range contours generated in ArcGIS Pro.',
+            src: 'assets/projects/squirrel-kernel-density-estimate.jpg'
+          },
+          {
+            title: 'MCP & NLCD Land Cover Overlay',
+            caption: 'Minimum Convex Polygon boundary overlaid on NLCD land-cover classes to assess available habitat.',
+            src: 'assets/projects/squirrel-mcp-nlcd-overlay.jpg'
+          },
+          {
+            title: "Manly's Alpha Habitat Selection",
+            caption: 'Comparison of habitat use versus availability across woodlot and open-canopy cover types.',
+            src: 'assets/projects/squirrel-manlys-alpha.jpg'
+          }
+        ]
+      },
+      {
+        id: 'predation-risk-modeling',
+        title: 'Predation Risk Occupancy & Population Abundance Modeling',
+        meta: 'F&W ECOL 561 · UW–Madison · Fall 2026',
+        tools: ['Program MARK', 'Camera-Trap Occupancy', 'Detection Probability', 'Vegetation Sampling', 'Capture-Recapture Abundance'],
+        summary: 'Modeled scent-based predation risk effects on species occupancy and detection probability from camera-trap surveys in Program MARK. Integrated field vegetation sampling covariates with capture-recapture population abundance estimation workflows.',
+        plainExplanation: [
+          'In this project, we investigated whether the scent of a predator changes where wildlife choose to stay or how cautiously they move through an area. Using motion-activated camera traps, we recorded species activity across sites with different predation-risk treatments.',
+          'Because wild animals are not always caught on camera even when they are present, I used Program MARK to separate true site occupancy from detection probability, while accounting for local vegetation structure measured in the field. I also paired this with capture-recapture modeling to estimate overall population abundance.',
+          'You can customize this paragraph with your key takeaways—for example, whether vegetation cover buffered predation risk or how detection rates shifted across treatments.'
+        ],
+        figures: [
+          {
+            title: 'Occupancy & Detection Model Output',
+            caption: 'Program MARK occupancy and detection probability estimates across predation-risk treatments.',
+            src: 'assets/projects/predation-occupancy-detection.jpg'
+          },
+          {
+            title: 'Camera-Trap & Vegetation Survey Map',
+            caption: 'Spatial layout of camera-trap stations and paired vegetation sampling plots across the study area.',
+            src: 'assets/projects/predation-camera-veg-map.jpg'
+          },
+          {
+            title: 'Capture-Recapture Abundance Estimate',
+            caption: 'Population abundance estimates and confidence intervals derived from capture-recapture modeling.',
+            src: 'assets/projects/predation-abundance-chart.jpg'
+          }
+        ]
+      }
+    ];
+
+    // =====================================================================
+    // 2. WILDLIFE PHOTOGRAPHY GALLERY (Replace src with your own photos)
+    // =====================================================================
+    const WILDLIFE_PHOTOS = [
+      {
+        title: 'Sandhill Crane at Dawn',
+        location: 'Wisconsin Wetland',
+        note: 'Early morning mist over a restored marsh.',
+        src: 'assets/photos/photo-1.jpg'
+      },
+      {
+        title: 'Barred Owl in Campus Woodlot',
+        location: 'Madison, WI',
+        note: 'Quietly roosting beneath oak canopy at dusk.',
+        src: 'assets/photos/photo-2.jpg'
+      },
+      {
+        title: 'Red-tailed Hawk in Flight',
+        location: 'Dane County Grassland',
+        note: 'Soaring along the prairie edge in late afternoon light.',
+        src: 'assets/photos/photo-3.jpg'
+      },
+      {
+        title: 'Great Blue Heron Foraging',
+        location: 'Lake Mendota Shoreline',
+        note: 'Stalking shallow reeds during still morning water.',
+        src: 'assets/photos/photo-4.jpg'
+      },
+      {
+        title: 'Cedar Waxwing Flock',
+        location: 'UW–Madison Arboretum',
+        note: 'Feeding on winter berries along the woodland border.',
+        src: 'assets/photos/photo-5.jpg'
+      },
+      {
+        title: 'Eastern Gray Squirrel',
+        location: 'Campus Woodlot, WI',
+        note: 'Observed during fall foraging and canopy movement.',
+        src: 'assets/photos/photo-6.jpg'
+      }
+    ];
+
+    // =====================================================================
+    // 3. SNAKE RESCUE FIELD PHOTOS (Replace src with your rescue photos)
+    // =====================================================================
+    const RESCUE_PHOTOS = [
+      {
+        title: 'Safe Snake Rescue & Handling',
+        location: 'Field Rescue Call',
+        note: 'Safely secured from a residential area prior to habitat relocation.',
+        src: 'assets/conservation/rescue-1.jpg'
+      },
+      {
+        title: 'Release Into Natural Habitat',
+        location: 'Protected Woodland Edge',
+        note: 'Healthy release back into suitable cover away from human settlement.',
+        src: 'assets/conservation/rescue-2.jpg'
+      },
+      {
+        title: 'Community Coexistence Outreach',
+        location: 'Local Neighborhood',
+        note: 'Sharing reptile identification and safe-response guidance after a rescue.',
+        src: 'assets/conservation/rescue-3.jpg'
+      }
+    ];
+
+    // =====================================================================
+    // RENDERING FUNCTIONS
+    // =====================================================================
+    function renderProjects(projectsGrid) {
+      projectsGrid.innerHTML = PROJECTS.map((project, pIdx) => `
+        <article class="bg-card border border-evergreen rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-md shadow-black/15 hover-border-moss transition-all">
+          <div>
+            <p class="text-xs uppercase tracking-[0.14em] text-ochre font-semibold mb-2">${project.meta}</p>
+            <h3 class="font-serif-editorial text-2xl font-semibold text-primary leading-snug mb-3">
+              ${project.title}
+            </h3>
+            <p class="text-sm sm:text-base text-secondary leading-relaxed mb-5">
+              ${project.summary}
+            </p>
+            <div class="flex flex-wrap gap-2 mb-7">
+              ${project.tools.map(tool => `
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-surface text-moss border border-evergreen">
+                  ${tool}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-evergreen flex items-center justify-between gap-4">
+            <span class="text-xs text-muted">${project.figures.length} Maps &amp; Figures</span>
+            <button
+              type="button"
+              data-project-index="${pIdx}"
+              class="open-project-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-evergreen text-sm font-semibold text-primary hover:text-moss hover-border-moss transition-all"
+            >
+              <span>View Details</span>
+              <svg class="w-4 h-4 text-moss" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      projectsGrid.querySelectorAll('.open-project-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const project = PROJECTS[Number(btn.dataset.projectIndex)];
+          if (project) openProjectModal(project);
+        });
+      });
+    }
+
+    function openProjectModal(project) {
+      const modal = document.getElementById('project-modal');
+      if (!modal) return;
+
+      document.getElementById('project-modal-meta').textContent = project.meta;
+      document.getElementById('project-modal-title').textContent = project.title;
+
+      document.getElementById('project-modal-tools').innerHTML = project.tools.map(tool => `
+        <span class="px-3 py-1 rounded-full text-xs font-medium bg-card text-moss border border-evergreen">
+          ${tool}
+        </span>
+      `).join('');
+
+      document.getElementById('project-modal-explanation').innerHTML = project.plainExplanation
+        .map(paragraph => `<p>${paragraph}</p>`)
+        .join('');
+
+      const figuresGrid = document.getElementById('project-modal-figures');
+      figuresGrid.innerHTML = project.figures.map((fig, fIdx) => `
+        <figure
+          data-figure-index="${fIdx}"
+          class="modal-figure-card group overflow-hidden rounded-xl bg-card border border-evergreen cursor-pointer hover-border-moss transition-all"
+          tabindex="0"
+          role="button"
+          aria-label="Open ${fig.title} in full-screen viewer"
+        >
+          <div class="aspect-[16/10] overflow-hidden bg-pine">
+            <img
+              src="${fig.src}"
+              data-fallback="${makePlaceholder(fig.title, '800x500')}"
+              alt="${fig.title}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <figcaption class="p-3.5 border-t border-evergreen">
+            <p class="text-sm font-semibold text-primary group-hover:text-moss transition-colors">${fig.title}</p>
+            <p class="text-xs text-muted mt-1 leading-relaxed">${fig.caption}</p>
+          </figcaption>
+        </figure>
+      `).join('');
+
+      attachImageFallbacks(figuresGrid);
+
+      figuresGrid.querySelectorAll('.modal-figure-card').forEach(card => {
+        const open = () => {
+          const figIndex = Number(card.dataset.figureIndex);
+          const items = project.figures.map(fig => ({
+            src: fig.src,
+            fallback: makePlaceholder(fig.title, '1200x750'),
+            title: fig.title,
+            subtitle: project.title,
+            note: fig.caption
+          }));
+          openLightbox(items, figIndex);
+        };
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderWildlifePhotos(photoGrid) {
+      photoGrid.innerHTML = WILDLIFE_PHOTOS.map((photo, idx) => `
+        <figure
+          data-photo-index="${idx}"
+          class="wildlife-photo-card group relative overflow-hidden rounded-2xl bg-card border border-evergreen cursor-pointer hover-border-moss transition-all shadow-md shadow-black/15"
+          tabindex="0"
+          role="button"
+          aria-label="View ${photo.title} full screen"
+        >
+          <div class="aspect-[4/3] overflow-hidden bg-surface">
+            <img
+              src="${photo.src}"
+              data-fallback="${makePlaceholder(photo.title, '900x675')}"
+              alt="${photo.title}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <figcaption class="p-4 border-t border-evergreen">
+            <p class="text-sm font-semibold text-primary group-hover:text-moss transition-colors">${photo.title}</p>
+            <p class="text-xs text-muted mt-0.5">${photo.location}</p>
+          </figcaption>
+        </figure>
+      `).join('');
+
+      attachImageFallbacks(photoGrid);
+
+      const lightboxItems = WILDLIFE_PHOTOS.map(p => ({
+        src: p.src,
+        fallback: makePlaceholder(p.title, '1200x900'),
+        title: p.title,
+        subtitle: p.location,
+        note: p.note
+      }));
+
+      photoGrid.querySelectorAll('.wildlife-photo-card').forEach(card => {
+        const open = () => openLightbox(lightboxItems, Number(card.dataset.photoIndex));
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    function renderRescuePhotos(rescueGrid) {
+      rescueGrid.innerHTML = RESCUE_PHOTOS.map((photo, idx) => `
+        <figure
+          data-rescue-index="${idx}"
+          class="rescue-photo-card group relative overflow-hidden rounded-2xl bg-card border border-evergreen cursor-pointer hover-border-moss transition-all shadow-md shadow-black/15"
+          tabindex="0"
+          role="button"
+          aria-label="View ${photo.title} full screen"
+        >
+          <div class="aspect-[4/3] overflow-hidden bg-pine">
+            <img
+              src="${photo.src}"
+              data-fallback="${makePlaceholder(photo.title, '900x675')}"
+              alt="${photo.title}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <figcaption class="p-4 border-t border-evergreen">
+            <p class="text-sm font-semibold text-primary group-hover:text-moss transition-colors">${photo.title}</p>
+            <p class="text-xs text-muted mt-0.5">${photo.location}</p>
+          </figcaption>
+        </figure>
+      `).join('');
+
+      attachImageFallbacks(rescueGrid);
+
+      const lightboxItems = RESCUE_PHOTOS.map(p => ({
+        src: p.src,
+        fallback: makePlaceholder(p.title, '1200x900'),
+        title: p.title,
+        subtitle: p.location,
+        note: p.note
+      }));
+
+      rescueGrid.querySelectorAll('.rescue-photo-card').forEach(card => {
+        const open = () => openLightbox(lightboxItems, Number(card.dataset.rescueIndex));
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    // =====================================================================
+    // LIGHTBOX STATE & CONTROLS
+    // =====================================================================
+    let currentLightboxItems = [];
+    let currentLightboxIndex = 0;
+
+    function updateLightboxView() {
+      const item = currentLightboxItems[currentLightboxIndex];
+      if (!item) return;
+
+      const img = document.getElementById('lightbox-img');
+      img.dataset.fallbackApplied = '';
+      img.dataset.fallback = item.fallback;
+      img.src = item.src;
+      img.alt = item.title;
+
+      document.getElementById('lightbox-subtitle').textContent = item.subtitle || '';
+      document.getElementById('lightbox-title').textContent = item.title || '';
+      document.getElementById('lightbox-note').textContent = item.note || '';
+    }
+
+    function openLightbox(items, startIndex = 0) {
+      currentLightboxItems = items;
+      currentLightboxIndex = startIndex;
+      updateLightboxView();
+
+      const lightboxModal = document.getElementById('lightbox-modal');
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const projectModal = document.getElementById('project-modal');
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      // Keep scroll locked if the Project Details modal is still open underneath
+      if (!projectModal || projectModal.classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    function nextPhoto() {
+      if (!currentLightboxItems.length) return;
+      currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxItems.length;
+      updateLightboxView();
+    }
+
+    function prevPhoto() {
+      if (!currentLightboxItems.length) return;
+      currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxItems.length) % currentLightboxItems.length;
+      updateLightboxView();
+    }
+
+    // =====================================================================
+    // INITIALIZATION
+    // =====================================================================
+    function initPortfolio() {
+      try {
+        // Set featured hero image fallback
+        const heroImg = document.getElementById('about-feature-img');
+        if (heroImg) {
+          heroImg.dataset.fallback = makePlaceholder('Featured Wildlife Photograph', '1000x750');
+          attachImageFallbacks(heroImg.parentElement);
+        }
+
+        // Lightbox image error fallback
+        const lightboxImg = document.getElementById('lightbox-img');
+        if (lightboxImg) {
+          lightboxImg.addEventListener('error', function () {
+            if (this.dataset.fallbackApplied || !this.dataset.fallback) return;
+            this.dataset.fallbackApplied = 'true';
+            this.src = this.dataset.fallback;
+          });
+        }
+
+        // Render sections
+        const projectsGrid = document.getElementById('projects-grid');
+        const photoGrid = document.getElementById('photo-grid');
+        const rescuePhotoGrid = document.getElementById('rescue-photo-grid');
+        const projectModal = document.getElementById('project-modal');
+        const lightboxModal = document.getElementById('lightbox-modal');
+
+        if (projectsGrid) renderProjects(projectsGrid);
+        if (photoGrid) renderWildlifePhotos(photoGrid);
+        if (rescuePhotoGrid) renderRescuePhotos(rescuePhotoGrid);
+
+        // Dynamic footer year
+        const yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+          mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+          });
+          mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+              mobileMenu.classList.add('hidden');
+              mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // Project Details Modal Controls
+        if (projectModal) {
+          document.getElementById('project-modal-close').addEventListener('click', closeProjectModal);
+          projectModal.addEventListener('click', e => {
+            if (e.target === projectModal) closeProjectModal();
+          });
+        }
+
+        // Lightbox Controls & Keyboard Navigation
+        if (lightboxModal) {
+          document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+          document.getElementById('lightbox-next').addEventListener('click', nextPhoto);
+          document.getElementById('lightbox-prev').addEventListener('click', prevPhoto);
+          lightboxModal.addEventListener('click', e => {
+            if (e.target === lightboxModal) closeLightbox();
+          });
+        }
+
+        document.addEventListener('keydown', e => {
+          if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextPhoto();
+            if (e.key === 'ArrowLeft') prevPhoto();
+          } else if (projectModal && !projectModal.classList.contains('hidden')) {
+            if (e.key === 'Escape') closeProjectModal();
+          }
+        });
+      } catch (err) {
+        console.error('Portfolio initialization error:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPortfolio);
+    } else {
+      initPortfolio();
+    }
+  </script>
+</body>
+</html>
