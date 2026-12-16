@@ -196,7 +196,7 @@
           </div>
         </div>
 
-        <!-- Uninterrupted Responsive Photo Grid (20 Wildlife Boxes) -->
+        <!-- Uninterrupted Responsive Photo Grid (28 Wildlife Boxes) -->
         <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
     </section>
@@ -426,12 +426,12 @@
         figures: [
           {
             title: '50% & 90% Kernel Density Estimate Map',
-            caption: 'Core (50%) and overall (90%) Kernel Density Estimate home range contours generated in ArcGIS Pro.',
+            caption: 'Kernel density estimation(KDE) of home ranges and utilization distribution of three radio -tracked eastern gray squirrels (Sciurus carolinensis) on the UW-Madison campus, Wisconsin, USA, overlaid by NAIP imagery. Squirrels are identified by radio collar frequency depicted in the legend. Squirrel 148.351’s KDE is shown in yellow color, squirrel 150.071’s KDE is shown in orange color, and squirrel 148.858’s KDE is shown in cyan-magenta color. Warmer, brighter colors indicate the core activity area, and the outer boundary represents the area of less activity. The basemap displays Lake Mendota (north) and the UW-Madison campus(South)',
             src: 'assets/projects/squirrel-kernel-density-estimate.jpg'
           },
           {
             title: 'MCP & NLCD Land Cover Overlay',
-            caption: 'Minimum Convex Polygon boundary overlaid on NLCD land-cover classes to assess available habitat.',
+            caption: 'Minimum Convex Polygon of 3 primary eastern gray squirrels (Sciurus carolinensis) tracked via VHF radio telemetry, identified by their radio collar frequency (ID), and tracked between September and November 2026 on the UW-Madison campus, Wisconsin, USA, overlaid by NLCD (National Land Cover Database, 30 x 30m resolution). The raster layer for land cover shows different types of land use and intersection pixels underneath the MCP polygon. The basemap displays Lake Mendota (north) and the UW-Madison campus(South)',
             src: 'assets/projects/squirrel-mcp-nlcd-overlay.jpg'
           }
         ],
@@ -453,12 +453,12 @@
         figures: [
           {
             title: 'Camera-Trap & Vegetation Survey Map',
-            caption: 'Spatial layout of camera-trap stations and paired vegetation sampling plots across the study area.',
+            caption: 'Map of camera-trap locations and applied olfactory treatment zones (Control, Coyote urine, Gusto, Vinegar) used to survey eastern gray squirrels (Sciurus carolinensis) on Bill’s Woods, UW-Madison campus, Wisconsin, USA',
             src: 'assets/projects/predation-camera-veg-map.jpg'
           },
           {
             title: 'Covariate Graph Analysis: p(daytime pred), psi(constant)',
-            caption: 'Covariate graph modeling detection probability p(daytime predation) with constant occupancy psi(constant) in Program MARK.',
+            caption: 'Predicted detection probability (p, red line) and 95% confidence intervals (green lines) for eastern gray squirrels (Sciurus carolinensis) as a function of daytime predator presence in Bill’s Woods, Wisconsin, USA, based on top-ranked pre-treatment covariate analysis ({p(Daytime Predator) ψ(.)}).',
             src: 'assets/projects/predation-covariate-graph.jpg'
           }
         ],
@@ -510,7 +510,7 @@
     ];
 
     // =====================================================================
-    // 2. WILDLIFE PHOTOGRAPHY GALLERY (20 Wildlife Boxes)
+    // 2. WILDLIFE PHOTOGRAPHY GALLERY (28 Wildlife Boxes)
     // =====================================================================
     const WILDLIFE_PHOTOS = [
       {
@@ -632,6 +632,54 @@
         location: 'UW–Madison',
         scientificName: 'Meleagris gallopavo',
         src: 'assets/photos/photo-20.jpg'
+      },
+      {
+        title: 'Scaly-breasted Munia',
+        location: 'Bangladesh',
+        scientificName: 'Lonchura punctulata',
+        src: 'assets/photos/photo-21.jpg'
+      },
+      {
+        title: 'Red-winged Blackbird (Female)',
+        location: 'UW–Madison',
+        scientificName: 'Agelaius phoeniceus',
+        src: 'assets/photos/photo-22.jpg'
+      },
+      {
+        title: 'Red-winged Blackbird',
+        location: 'UW–Madison',
+        scientificName: 'Agelaius phoeniceus',
+        src: 'assets/photos/photo-23.jpg'
+      },
+      {
+        title: 'American Coot',
+        location: 'UW–Madison',
+        scientificName: 'Fulica americana',
+        src: 'assets/photos/photo-24.jpg'
+      },
+      {
+        title: 'Dragonfly',
+        location: 'Field Observation',
+        scientificName: 'Anisoptera',
+        src: 'assets/photos/photo-25.jpg'
+      },
+      {
+        title: 'Dark-eyed Junco',
+        location: 'UW–Madison',
+        scientificName: 'Junco hyemalis',
+        src: 'assets/photos/photo-26.jpg'
+      },
+      {
+        title: 'Butterfly and Spider Coexistence',
+        location: 'Field Observation',
+        scientificName: 'Lepidoptera & Araneae',
+        src: 'assets/photos/photo-27.jpg'
+      },
+      {
+        title: 'Flesh Fly',
+        location: 'Field Observation',
+        scientificName: 'Sarcophagidae',
+        src: 'assets/photos/photo-28.jpg'
       }
     ];
 
@@ -640,22 +688,46 @@
     // =====================================================================
     const RESCUE_PHOTOS = [
       {
-        title: 'Safe Snake Rescue & Handling',
-        location: 'Field Rescue Call',
-        note: 'Safely secured from a residential area prior to habitat relocation.',
+        title: 'Spectacled Cobra',
+        location: 'Field Rescue & Relocation',
+        scientificName: 'Naja naja',
         src: 'assets/conservation/rescue-1.jpg'
       },
       {
-        title: 'Release Into Natural Habitat',
-        location: 'Protected Woodland Edge',
-        note: 'Healthy release back into suitable cover away from human settlement.',
+        title: 'Indian Rat Snake',
+        location: 'Field Rescue & Relocation',
+        scientificName: 'Ptyas mucosa',
         src: 'assets/conservation/rescue-2.jpg'
       },
       {
-        title: 'Community Coexistence Outreach',
-        location: 'Local Neighborhood',
-        note: 'Sharing reptile identification and safe-response guidance after a rescue.',
+        title: 'Indian Rat Snake',
+        location: 'Field Rescue & Relocation',
+        scientificName: 'Ptyas mucosa',
         src: 'assets/conservation/rescue-3.jpg'
+      },
+      {
+        title: 'Spectacled Cobra',
+        location: 'Field Rescue & Relocation',
+        scientificName: 'Naja naja',
+        src: 'assets/conservation/rescue-4.jpg'
+      },
+      {
+        title: 'Golden Monitor Lizard',
+        location: 'Field Rescue & Relocation',
+        scientificName: 'Varanus flavescens',
+        src: 'assets/conservation/rescue-5.jpg'
+      },
+      {
+        title: 'Monocled Cobra',
+        location: 'Field Rescue & Relocation',
+        scientificName: 'Naja kaouthia',
+        src: 'assets/conservation/rescue-6.jpg'
+      },
+      {
+        title: 'Eastern Bronzeback Tree Snake',
+        location: 'Field Rescue & Relocation',
+        scientificName: 'Dendrelaphis proarchos',
+        src: 'assets/conservation/rescue-7.jpg'
       }
     ];
 
@@ -891,7 +963,8 @@
         fallback: makePlaceholder(p.title, '1200x900'),
         title: p.title,
         subtitle: p.location,
-        note: p.note
+        note: p.scientificName || p.note || '',
+        italicNote: Boolean(p.scientificName)
       }));
 
       rescueGrid.querySelectorAll('.rescue-photo-card').forEach(card => {
