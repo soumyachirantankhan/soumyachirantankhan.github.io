@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -682,49 +683,41 @@
     const RESCUE_PHOTOS = [
       {
         title: 'Spectacled Cobra',
-        location: 'Field Rescue & Relocation',
         scientificName: 'Naja naja',
         src: 'assets/conservation/rescue-1.jpg'
       },
       {
         title: 'Indian Rat Snake',
-        location: 'Field Rescue & Relocation',
         scientificName: 'Ptyas mucosa',
         src: 'assets/conservation/rescue-2.jpg'
       },
       {
         title: 'Indian Rat Snake',
-        location: 'Field Rescue & Relocation',
         scientificName: 'Ptyas mucosa',
         src: 'assets/conservation/rescue-3.jpg'
       },
       {
         title: 'Spectacled Cobra',
-        location: 'Field Rescue & Relocation',
         scientificName: 'Naja naja',
         src: 'assets/conservation/rescue-4.jpg'
       },
       {
         title: 'Golden Monitor Lizard',
-        location: 'Field Rescue & Relocation',
         scientificName: 'Varanus flavescens',
         src: 'assets/conservation/rescue-5.jpg'
       },
       {
         title: 'Monocled Cobra',
-        location: 'Field Rescue & Relocation',
         scientificName: 'Naja kaouthia',
         src: 'assets/conservation/rescue-6.jpg'
       },
       {
         title: 'Eastern Bronzeback Tree Snake',
-        location: 'Field Rescue & Relocation',
         scientificName: 'Dendrelaphis proarchos',
         src: 'assets/conservation/rescue-7.jpg'
       },
       {
         title: 'Russell’s Viper',
-        location: 'Field Rescue & Relocation',
         scientificName: 'Daboia russelii',
         src: 'assets/conservation/rescue-8.jpg'
       }
@@ -950,7 +943,7 @@
           </div>
           <figcaption class="p-4 border-t border-evergreen">
             <p class="text-sm font-semibold text-primary group-hover:text-moss transition-colors">${photo.title}</p>
-            <p class="text-xs text-muted mt-0.5">${photo.location}</p>
+            ${photo.location ? `<p class="text-xs text-muted mt-0.5">${photo.location}</p>` : ''}
           </figcaption>
         </figure>
       `).join('');
@@ -961,7 +954,7 @@
         src: p.src,
         fallback: makePlaceholder(p.title, '1200x900'),
         title: p.title,
-        subtitle: p.location,
+        subtitle: p.location || '',
         note: p.scientificName || p.note || '',
         italicNote: Boolean(p.scientificName)
       }));
@@ -1128,3 +1121,4 @@
   </script>
 </body>
 </html>
+```
