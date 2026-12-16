@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -161,7 +161,6 @@
               <div class="absolute inset-0 bg-gradient-to-t from-[#16261e]/80 via-transparent to-transparent"></div>
               <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-secondary">
                 <span>Madison, Wisconsin</span>
-                <span class="text-moss font-medium">Field Notes &amp; Portfolio</span>
               </div>
             </div>
           </div>
@@ -342,7 +341,8 @@
           <h4 class="text-xs uppercase tracking-[0.16em] text-muted font-semibold">Maps &amp; Figures</h4>
           <span class="text-xs text-muted">Click any figure to enlarge</span>
         </div>
-        <div id="project-modal-figures" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="project-modal-figures" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        <div id="project-modal-report" class="hidden mt-5 pt-5 border-t border-evergreen"></div>
       </div>
     </div>
   </div>
@@ -419,9 +419,8 @@
         tools: ['ArcGIS Pro', 'Minimum Convex Polygon', '50% & 90% Kernel Density Estimate', "Manly's Alpha"],
         summary: 'Conducted spatial analysis of Eastern Gray Squirrel space use in ArcGIS Pro by delineating Minimum Convex Polygons alongside 50% core and 90% overall Kernel Density Estimate contours. Evaluated habitat preferences across local land-cover classes using Manly’s alpha habitat selection indices.',
         plainExplanation: [
-          'This project looked at how Eastern Gray Squirrels use the landscape around them—specifically, how much space they regularly travel through and which types of habitat they prefer to spend their time in.',
-          'Using location data in ArcGIS Pro, I mapped each squirrel’s overall boundary (Minimum Convex Polygon) and identified both their core high-use zones and broader home range using 50% and 90% Kernel Density Estimates. From there, I compared where squirrels were actually found against what habitats were available using Manly’s alpha to see which cover types they actively selected or avoided.',
-          'You can update this final paragraph with your specific findings—such as which woodlot or canopy types showed the strongest preference and what that suggests for urban or campus wildlife habitat management.'
+          'This project examined how Eastern Gray Squirrels use the landscape around them, focusing on how much space they regularly travel through and which types of habitat they prefer to spend their time in.',
+          'Using location data in ArcGIS Pro, I mapped each squirrel’s overall boundary (Minimum Convex Polygon) and identified both their core high-use zones and broader home range using 50% and 90% Kernel Density Estimates. From there, I compared where squirrels were actually found against what habitats were available using Manly’s alpha to see which cover types they actively selected or avoided.'
         ],
         figures: [
           {
@@ -433,13 +432,10 @@
             title: 'MCP & NLCD Land Cover Overlay',
             caption: 'Minimum Convex Polygon boundary overlaid on NLCD land-cover classes to assess available habitat.',
             src: 'assets/projects/squirrel-mcp-nlcd-overlay.jpg'
-          },
-          {
-            title: "Manly's Alpha Habitat Selection",
-            caption: 'Comparison of habitat use versus availability across woodlot and open-canopy cover types.',
-            src: 'assets/projects/squirrel-manlys-alpha.jpg'
           }
-        ]
+        ],
+        reportLabel: 'Full Project Report (PDF)',
+        reportUrl: 'assets/projects/squirrel-project-report.pdf'
       },
       {
         id: 'predation-risk-modeling',
@@ -449,26 +445,22 @@
         summary: 'Modeled scent-based predation risk effects on species occupancy and detection probability from camera-trap surveys in Program MARK. Integrated field vegetation sampling covariates with capture-recapture population abundance estimation workflows.',
         plainExplanation: [
           'In this project, we investigated whether the scent of a predator changes where wildlife choose to stay or how cautiously they move through an area. Using motion-activated camera traps, we recorded species activity across sites with different predation-risk treatments.',
-          'Because wild animals are not always caught on camera even when they are present, I used Program MARK to separate true site occupancy from detection probability, while accounting for local vegetation structure measured in the field. I also paired this with capture-recapture modeling to estimate overall population abundance.',
-          'You can customize this paragraph with your key takeaways—for example, whether vegetation cover buffered predation risk or how detection rates shifted across treatments.'
+          'Because wild animals are not always caught on camera even when they are present, I used Program MARK to separate true site occupancy from detection probability, while accounting for local vegetation structure measured in the field. I also paired this with capture-recapture modeling to estimate overall population abundance.'
         ],
         figures: [
-          {
-            title: 'Occupancy & Detection Model Output',
-            caption: 'Program MARK occupancy and detection probability estimates across predation-risk treatments.',
-            src: 'assets/projects/predation-occupancy-detection.jpg'
-          },
           {
             title: 'Camera-Trap & Vegetation Survey Map',
             caption: 'Spatial layout of camera-trap stations and paired vegetation sampling plots across the study area.',
             src: 'assets/projects/predation-camera-veg-map.jpg'
           },
           {
-            title: 'Capture-Recapture Abundance Estimate',
-            caption: 'Population abundance estimates and confidence intervals derived from capture-recapture modeling.',
-            src: 'assets/projects/predation-abundance-chart.jpg'
+            title: 'Covariate Graph Analysis: p(daytime pred), psi(constant)',
+            caption: 'Covariate graph modeling detection probability p(daytime predation) with constant occupancy psi(constant) in Program MARK.',
+            src: 'assets/projects/predation-covariate-graph.jpg'
           }
-        ]
+        ],
+        reportLabel: 'Full Project Report (PDF)',
+        reportUrl: 'assets/projects/predation-project-report.pdf'
       },
       {
         id: 'envi-supervised-classification',
@@ -483,24 +475,9 @@
         ],
         figures: [
           {
-            title: 'Maximum Likelihood Map — Guanzhong, China',
-            caption: 'Fig. 1: Classified land-cover map of Guanzhong, China produced using the Maximum Likelihood classifier.',
-            src: 'assets/projects/envi-ml-guanzhong.jpg'
-          },
-          {
-            title: 'Maximum Likelihood — Subset View',
-            caption: 'Fig. 2: Small subset of the Maximum Likelihood classified image showing vegetation, urban classes, and water.',
-            src: 'assets/projects/envi-ml-subset.jpg'
-          },
-          {
-            title: 'Support Vector Machine Map — Guanzhong, China',
-            caption: 'Fig. 3: Final classified land-cover map of Guanzhong, China produced using Support Vector Machine.',
-            src: 'assets/projects/envi-svm-guanzhong.jpg'
-          },
-          {
-            title: 'Support Vector Machine — Subset View',
-            caption: 'Fig. 4: Small subset of the final Support Vector Machine classification for Guanzhong, China.',
-            src: 'assets/projects/envi-svm-subset.jpg'
+            title: 'Supervised Classification Map — Guanzhong, China',
+            caption: 'ENVI supervised land-cover classification of Guanzhong, China across five classes using Maximum Likelihood and Support Vector Machine.',
+            src: 'assets/projects/envi-classified-guanzhong.jpg'
           }
         ]
       },
@@ -520,21 +497,6 @@
             title: 'Manduca sexta Growth Trend Chart',
             caption: '78-day body length (mm) growth curve from hatching through larval instars, contraction, pupation, and emergence.',
             src: 'assets/projects/manduca-growth-trend.jpg'
-          },
-          {
-            title: 'Life Cycle Summary & Stage Progression',
-            caption: 'Summary table and observations across egg, 1st–5th instars, wandering, pupation (44 days), and adult stages.',
-            src: 'assets/projects/manduca-life-cycle-summary.jpg'
-          },
-          {
-            title: 'Larval & Pupation Housing Stages',
-            caption: 'Photographic log of 5th instar development (peaking at 81 mm), burrowing behavior, and pupal housings.',
-            src: 'assets/projects/manduca-larva-pupa.jpg'
-          },
-          {
-            title: 'Adult Moth Emergence (Days 77–78)',
-            caption: 'Newly emerged Manduca sexta adult moth measuring ~60 mm in body length with a 109 mm wingspan.',
-            src: 'assets/projects/manduca-adult-emergence.jpg'
           }
         ]
       }
@@ -694,7 +656,10 @@
     // RENDERING FUNCTIONS
     // =====================================================================
     function renderProjects(projectsGrid) {
-      projectsGrid.innerHTML = PROJECTS.map((project, pIdx) => `
+      projectsGrid.innerHTML = PROJECTS.map((project, pIdx) => {
+        const figLabel = project.figures.length === 1 ? 'Figure' : 'Maps &amp; Figures';
+        const reportSuffix = project.reportUrl ? ' &middot; Full Report' : '';
+        return `
         <article class="bg-card border border-evergreen rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-md shadow-black/15 hover-border-moss transition-all">
           <div>
             <p class="text-xs uppercase tracking-[0.14em] text-ochre font-semibold mb-2">${project.meta}</p>
@@ -714,7 +679,7 @@
           </div>
 
           <div class="pt-5 border-t border-evergreen flex items-center justify-between gap-4">
-            <span class="text-xs text-muted">${project.figures.length} Maps &amp; Figures</span>
+            <span class="text-xs text-muted">${project.figures.length} ${figLabel}${reportSuffix}</span>
             <button
               type="button"
               data-project-index="${pIdx}"
@@ -727,7 +692,8 @@
             </button>
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
 
       projectsGrid.querySelectorAll('.open-project-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -801,6 +767,29 @@
           }
         });
       });
+
+      const reportContainer = document.getElementById('project-modal-report');
+      if (reportContainer) {
+        if (project.reportUrl) {
+          reportContainer.innerHTML = `
+            <a
+              href="${project.reportUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-card border border-evergreen text-sm font-semibold text-primary hover:text-moss hover-border-moss transition-all"
+            >
+              <svg class="w-4 h-4 text-moss shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>${project.reportLabel || 'Full Project Report (PDF)'}</span>
+            </a>
+          `;
+          reportContainer.classList.remove('hidden');
+        } else {
+          reportContainer.innerHTML = '';
+          reportContainer.classList.add('hidden');
+        }
+      }
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
