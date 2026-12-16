@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -547,121 +547,121 @@
       {
         title: 'Sanderling',
         location: 'North Carolina',
-        note: 'Foraging along the Atlantic shoreline between breaking waves.',
+        scientificName: 'Calidris alba',
         src: 'assets/photos/photo-1.jpg'
       },
       {
         title: 'Common Kingfisher',
         location: 'Bangladesh',
-        note: 'Perched quietly above freshwater waiting for a dive.',
+        scientificName: 'Alcedo atthis',
         src: 'assets/photos/photo-2.jpg'
       },
       {
         title: 'Ruby-throated Hummingbird',
         location: 'UW–Madison',
-        note: 'Hovering near summer blooms on campus.',
+        scientificName: 'Archilochus colubris',
         src: 'assets/photos/photo-3.jpg'
       },
       {
         title: 'Pheasant-tailed Jacana',
         location: 'Bangladesh',
-        note: 'Walking lightly across floating wetland vegetation.',
+        scientificName: 'Hydrophasianus chirurgus',
         src: 'assets/photos/photo-4.jpg'
       },
       {
         title: 'Bronze-winged Jacana',
         location: 'Bangladesh',
-        note: 'Foraging among lily pads in a quiet marsh.',
+        scientificName: 'Metopidius indicus',
         src: 'assets/photos/photo-5.jpg'
       },
       {
         title: 'Double-crested Cormorant',
         location: 'North Carolina',
-        note: 'Resting and drying wings along coastal waters.',
+        scientificName: 'Nannopterum auritum',
         src: 'assets/photos/photo-6.jpg'
       },
       {
         title: 'American Coot',
         location: 'UW–Madison',
-        note: 'Swimming near shoreline reeds along Lake Mendota.',
+        scientificName: 'Fulica americana',
         src: 'assets/photos/photo-7.jpg'
       },
       {
         title: 'Mourning Dove',
         location: 'UW–Madison',
-        note: 'Resting in soft morning light on campus.',
+        scientificName: 'Zenaida macroura',
         src: 'assets/photos/photo-8.jpg'
       },
       {
         title: 'Red-winged Blackbird',
         location: 'UW–Madison',
-        note: 'Calling from tall wetland cattails during spring.',
+        scientificName: 'Agelaius phoeniceus',
         src: 'assets/photos/photo-9.jpg'
       },
       {
         title: 'Pied Kingfisher',
         location: 'Bangladesh',
-        note: 'Scanning the water surface from a riverside perch.',
+        scientificName: 'Ceryle rudis',
         src: 'assets/photos/photo-10.jpg'
       },
       {
         title: 'Tree Frog',
         location: 'Bangladesh',
-        note: 'Camouflaged amidst damp foliage during warm evening hours.',
+        scientificName: 'Polypedates leucomystax',
         src: 'assets/photos/photo-11.jpg'
       },
       {
         title: 'Indian Bullfrog',
         location: 'Bangladesh',
-        note: 'Observed near monsoon-fed wetland edges.',
+        scientificName: 'Hoplobatrachus tigerinus',
         src: 'assets/photos/photo-12.jpg'
       },
       {
         title: 'Checkered Keelback',
         location: 'Bangladesh',
-        note: 'Non-venomous semi-aquatic snake photographed near wetland habitat.',
+        scientificName: 'Fowlea piscator',
         src: 'assets/photos/photo-13.jpg'
       },
       {
         title: 'Common Bronzeback Treesnake',
         location: 'Bangladesh',
-        note: 'Slender arboreal snake moving through sunlit branches.',
+        scientificName: 'Dendrelaphis tristis',
         src: 'assets/photos/photo-14.jpg'
       },
       {
         title: 'Common Myna',
         location: 'Bangladesh',
-        note: 'Alert and foraging across open grassy habitat.',
+        scientificName: 'Acridotheres tristis',
         src: 'assets/photos/photo-15.jpg'
       },
       {
         title: 'American Beaver',
         location: 'UW–Madison',
-        note: 'Spotted swimming at dusk near quiet shoreline cover.',
+        scientificName: 'Castor canadensis',
         src: 'assets/photos/photo-16.jpg'
       },
       {
         title: 'Jungle Babbler',
         location: 'Bangladesh',
-        note: 'Foraging noisily with its flock through woodland undergrowth.',
+        scientificName: 'Argya striata',
         src: 'assets/photos/photo-17.jpg'
       },
       {
         title: 'Asian Openbill',
         location: 'Bangladesh',
-        note: 'Wading in shallow floodplains searching for freshwater snails.',
+        scientificName: 'Anastomus oscitans',
         src: 'assets/photos/photo-18.jpg'
       },
       {
-        title: 'Prairie Chicken',
+        title: 'Greater Prairie-Chicken',
         location: 'Wisconsin',
-        note: 'Observed on open grassland habitat during early morning.',
+        scientificName: 'Tympanuchus cupido',
         src: 'assets/photos/photo-19.jpg'
       },
       {
         title: 'Wild Turkey',
         location: 'UW–Madison',
-        note: 'Strutting along woodland trails on the Madison campus.',
+        scientificName: 'Meleagris gallopavo',
         src: 'assets/photos/photo-20.jpg'
       }
     ];
@@ -847,7 +847,8 @@
         fallback: makePlaceholder(p.title, '1200x900'),
         title: p.title,
         subtitle: p.location,
-        note: p.note
+        note: p.scientificName,
+        italicNote: true
       }));
 
       photoGrid.querySelectorAll('.wildlife-photo-card').forEach(card => {
@@ -927,7 +928,9 @@
 
       document.getElementById('lightbox-subtitle').textContent = item.subtitle || '';
       document.getElementById('lightbox-title').textContent = item.title || '';
-      document.getElementById('lightbox-note').textContent = item.note || '';
+      const noteEl = document.getElementById('lightbox-note');
+      noteEl.textContent = item.note || '';
+      noteEl.classList.toggle('italic', Boolean(item.italicNote));
     }
 
     function openLightbox(items, startIndex = 0) {
